@@ -1,17 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Code } from 'lucide-react';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const Footer = () => {
+  const { profile } = usePortfolio();
   // Ambil tahun saat ini
   const currentYear = new Date().getFullYear();
 
   // Tautan Sosial Cepat (gunakan data yang sama dengan di Contact)
   const socialLinks = [
-    { icon: 'LinkedIn', href: 'https://www.linkedin.com/in/rizkyputra19/' },
-    { icon: 'GitHub', href: 'https://github.com/Rizkyp90' },
-    { icon: 'Instagram', href: 'https://instagram.com/Rizkyp_0' },
-  ];
+    { icon: 'LinkedIn', href: profile.linkedin },
+    { icon: 'GitHub', href: profile.github },
+    { icon: 'Instagram', href: profile.instagram },
+  ].filter((l) => l.href);
   
   // Fungsi untuk mendapatkan ikon (karena kita tidak bisa mengimpor semua di sini)
   const getIcon = (name) => {
@@ -35,7 +36,7 @@ const Footer = () => {
         
         {/* Kolom 1: Hak Cipta & Build Info */}
         <p className="text-sm flex items-center space-x-1 text-center md:text-left">
-          &copy; {currentYear} RKP. All Rights Reserved
+          &copy; {currentYear} {profile.footerText}
         </p>
         
         {/* Kolom 3: Tautan Cepat Sosial Media */}

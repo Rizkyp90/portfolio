@@ -1,9 +1,39 @@
-version: '3.8'
-
 services:
-  react-app:
+  portfolio:
     build: .
-    container_name: react-app
+    container_name: portfolio
     ports:
       - "5175:5175"
+    env_file:
+      - .env
+    environment:
+      DB_HOST: mysql
+    volumes:
+      # Gambar & CV hasil upload dari CMS. Jangan dihapus saat update.
+      - ./data:/app/data
+    depends_on:
+      mysql:
+        condition: service_healthy
     restart: unless-stopped
+
+  # Hapus service ini (dan depends_on di atas) bila memakai MySQL eksternal;
+  # lalu isi DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME di .env.
+  mysql:
+    image: mysql:8.0
+    container_name: portfolio-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

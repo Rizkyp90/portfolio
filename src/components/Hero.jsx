@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const Hero = () => {
+  const { profile } = usePortfolio();
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16 md:pt-20">
       {/* Background Gradients */}
@@ -19,7 +21,7 @@ const Hero = () => {
           transition={{ duration: 0.5 }}
           className="text-primary font-medium tracking-wide mb-3 text-sm md:text-base" // Mengecilkan font & margin mobile
         >
-          HELLO, I AM
+          {profile.greeting}
         </motion.p>
         
         <motion.h1
@@ -29,8 +31,8 @@ const Hero = () => {
           // Penyesuaian ukuran teks: 3xl di mobile, 7xl di desktop
           className="text-3xl sm:text-4xl md:text-7xl font-bold mb-4 md:mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-gray-500 leading-tight"
         >
-          RIZKY KUSUMA PUTRA<br className="hidden sm:block" />
-          <span className="text-primary"> Fullstack Developer</span>
+          {profile.name}<br className="hidden sm:block" />
+          <span className="text-primary"> {profile.role}</span>
         </motion.h1>
 
         <motion.p
@@ -40,7 +42,7 @@ const Hero = () => {
           // Teks deskripsi dikecilkan menjadi text-base di mobile
           className="text-gray-400 text-base md:text-xl max-w-2xl mx-auto mb-8 md:mb-10 leading-relaxed px-4 md:px-0"
         >
-          A frontend developer passionate about creating interactive, modern, and user-centric web applications.
+          {profile.tagline}
         </motion.p>
 
         <motion.div

@@ -1,0 +1,50 @@
+import {
+  SiReact, SiFlutter, SiNextdotjs, SiTailwindcss, SiTypescript, SiFramer,
+  SiPostgresql, SiSvelte, SiLaravel, SiExpress, SiHtml5, SiJavascript, SiPhp,
+  SiGo, SiKotlin, SiCodeigniter, SiOdoo, SiMysql, SiSqlite, SiFigma, SiCanva,
+  SiWordpress, SiPython, SiDocker, SiMongodb, SiVuedotjs, SiAngular, SiLinux,
+  SiRedis, SiGraphql, SiFirebase, SiVite,
+} from 'react-icons/si';
+import { FaNodeJs, FaGithub, FaCss3Alt, FaCode } from 'react-icons/fa';
+
+// key -> { label, Icon, color }
+export const skillIcons = {
+  html5: { label: 'HTML5', Icon: SiHtml5, color: '#f97316' },
+  css3: { label: 'CSS3', Icon: FaCss3Alt, color: '#3b82f6' },
+  javascript: { label: 'JavaScript', Icon: SiJavascript, color: '#facc15' },
+  typescript: { label: 'TypeScript', Icon: SiTypescript, color: '#3b82f6' },
+  php: { label: 'PHP', Icon: SiPhp, color: '#818cf8' },
+  go: { label: 'Go', Icon: SiGo, color: '#22d3ee' },
+  python: { label: 'Python', Icon: SiPython, color: '#60a5fa' },
+  flutter: { label: 'Flutter', Icon: SiFlutter, color: '#60a5fa' },
+  kotlin: { label: 'Kotlin', Icon: SiKotlin, color: '#c084fc' },
+  codeigniter: { label: 'CodeIgniter', Icon: SiCodeigniter, color: '#ef4444' },
+  svelte: { label: 'Svelte', Icon: SiSvelte, color: '#f97316' },
+  react: { label: 'React', Icon: SiReact, color: '#60a5fa' },
+  nextjs: { label: 'Next.js', Icon: SiNextdotjs, color: '#e5e5e5' },
+  vue: { label: 'Vue', Icon: SiVuedotjs, color: '#34d399' },
+  angular: { label: 'Angular', Icon: SiAngular, color: '#ef4444' },
+  laravel: { label: 'Laravel', Icon: SiLaravel, color: '#ef4444' },
+  nodejs: { label: 'Node.js', Icon: FaNodeJs, color: '#22c55e' },
+  express: { label: 'Express', Icon: SiExpress, color: '#9ca3af' },
+  tailwind: { label: 'Tailwind CSS', Icon: SiTailwindcss, color: '#22d3ee' },
+  framer: { label: 'Framer', Icon: SiFramer, color: '#e5e5e5' },
+  vite: { label: 'Vite', Icon: SiVite, color: '#a78bfa' },
+  graphql: { label: 'GraphQL', Icon: SiGraphql, color: '#ec4899' },
+  odoo: { label: 'Odoo', Icon: SiOdoo, color: '#a855f7' },
+  mysql: { label: 'MySQL', Icon: SiMysql, color: '#0ea5e9' },
+  postgresql: { label: 'PostgreSQL', Icon: SiPostgresql, color: '#0284c7' },
+  sqlite: { label: 'SQLite', Icon: SiSqlite, color: '#93c5fd' },
+  mongodb: { label: 'MongoDB', Icon: SiMongodb, color: '#22c55e' },
+  redis: { label: 'Redis', Icon: SiRedis, color: '#ef4444' },
+  firebase: { label: 'Firebase', Icon: SiFirebase, color: '#facc15' },
+  docker: { label: 'Docker', Icon: SiDocker, color: '#38bdf8' },
+  linux: { label: 'Linux', Icon: SiLinux, color: '#fde047' },
+  figma: { label: 'Figma', Icon: SiFigma, color: '#f472b6' },
+  canva: { label: 'Canva', Icon: SiCanva, color: '#2dd4bf' },
+  wordpress: { label: 'WordPress', Icon: SiWordpress, color: '#2563eb' },
+  github: { label: 'Git/GitHub', Icon: FaGithub, color: '#9ca3af' },
+  code: { label: 'Lainnya', Icon: FaCode, color: '#a78bfa' },
+};
+
+export const getSkillIcon = (key) => skillIcons[key] || skillIcons.code;

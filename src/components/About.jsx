@@ -1,9 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-import profileImage from '../assets/images/p.jpeg';
+import { usePortfolio } from '../context/PortfolioContext';
+import { renderRich } from '../lib/richText';
 
 const About = () => {
+  const { profile } = usePortfolio();
   const imageVariants = {
     initial: { opacity: 0, scale: 0.9 }, // Ganti ke scale agar lebih smooth di mobile
     animate: { opacity: 1, scale: 1 },
@@ -54,11 +56,11 @@ const About = () => {
           <div className="absolute inset-0 border-2 border-primary rounded-lg transform translate-x-3 translate-y-3 hidden md:block" />
           
           <div className="relative rounded-lg overflow-hidden shadow-2xl border border-white/10 md:border-none">
-            <img
-              src={profileImage} 
+            {profile.photo && <img
+              src={profile.photo} 
               alt="Profil" 
               className="w-full h-auto object-cover transition duration-500 hover:scale-105"
-            />
+            />}
           </div>
         </motion.div>
         
@@ -72,17 +74,9 @@ const About = () => {
           // text-base (16px) di mobile agar nyaman dibaca, text-lg di desktop
           className="lg:col-span-2 space-y-4 md:space-y-6 text-gray-300 text-base md:text-lg order-last lg:order-first text-justify md:text-left"
         >
-          <p>
-            Halo! Saya adalah seorang <span className="text-white font-medium">Fullstack Developer</span> yang bersemangat dalam membangun sistem dan antarmuka pengguna yang menawan dan berkinerja tinggi.
-          </p>
-
-          <p>
-            Saat ini saya aktif mengembangkan sistem untuk divisi Sales, Aftersales, Marketing, dan Media di PT Kuliner Kreasindo Inovasi, mulai dari kustomisasi modul Odoo, sistem pemesanan online terintegrasi, dashboard divisi, admin panel, hingga landing page produk. Saya percaya bahwa kode yang bersih dan desain yang intuitif adalah kunci untuk menciptakan pengalaman digital yang luar biasa.
-          </p>
-
-          <p className="pt-2">
-            Untuk daftar lengkap teknologi yang saya gunakan, silakan cek bagian <span className="text-primary font-medium italic underline decoration-primary/30">Keahlian</span> di bawah.
-          </p>
+          {profile.aboutParagraphs.map((p, i) => (
+            <p key={i}>{renderRich(p)}</p>
+          ))}
         </motion.div>
 
       </div>

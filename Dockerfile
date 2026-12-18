@@ -1,21 +1,19 @@
-FROM node:18-alpine
-
+FROM node:20-alpine AS build
 WORKDIR /app
-
-# Copy package files
 COPY package*.json ./
-
-# Install dependencies termasuk dev dependencies untuk build
-RUN npm install
-
-# Copy source code
+RUN npm ci
 COPY . .
-
-# Build the app
 RUN npm run build
 
-# Expose port
+FROM node:20-alpine
+WORKDIR /app
+ENV NODE_ENV=production PORT=5175 DATA_DIR=/app/data
+COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=build /app/dist ./dist
+COPY server ./server
+RUN mkdir -p /app/data && chown -R node:node /app/data
+USER node
+VOLUME ["/app/data"]
 EXPOSE 5175
-
-# Run with vite preview
-CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "5175"]
+CMD ["node", "server/index.js"]

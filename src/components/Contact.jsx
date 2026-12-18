@@ -2,12 +2,12 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Mail, Linkedin, Github, MapPin, Instagram, Loader2, CheckCircle2, XCircle } from 'lucide-react';
 
-// GANTI dengan access key kamu dari https://web3forms.com (gratis, tinggal masukin email, dapet key via email)
-const WEB3FORMS_ACCESS_KEY = '73686f28-21f6-4939-9105-848a14de12f5';
 
 const Contact = () => {
+  const { profile } = usePortfolio();
   const itemVariants = {
     initial: { opacity: 0, y: 30 },
     animate: { opacity: 1, y: 0 },
@@ -30,7 +30,7 @@ const Contact = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
+          access_key: profile.web3formsKey,
           subject: `Pesan baru dari ${formData.name} (Portfolio)`,
           name: formData.name,
           email: formData.email,
@@ -144,7 +144,7 @@ const Contact = () => {
             )}
             {status === 'error' && (
               <p className="flex items-center gap-2 text-red-400 text-sm font-medium">
-                <XCircle size={18} /> Gagal mengirim pesan. Coba lagi atau email langsung ke kputra479@gmail.com.
+                <XCircle size={18} /> Gagal mengirim pesan. Coba lagi atau email langsung ke {profile.email}.
               </p>
             )}
           </form>
@@ -166,10 +166,10 @@ const Contact = () => {
                 <Mail size={80} className="text-primary" />
             </div>
             <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-3">
-              Mari Wujudkan Ide Anda!
+              {profile.contactTitle}
             </h3>
             <p className="text-primary/80 font-medium text-base md:text-lg leading-relaxed">
-              Saya selalu terbuka untuk peluang baru, diskusi teknis, atau sekadar menyapa.
+              {profile.contactSubtitle}
             </p>
           </div>
 
@@ -177,35 +177,35 @@ const Contact = () => {
           <div className="space-y-6 px-2">
             <h4 className="text-sm md:text-base font-bold text-gray-500 uppercase tracking-[0.2em] mb-6">Digital Footprint</h4>
             
-            <ContactDetail 
+            {profile.email && <ContactDetail 
               icon={<Mail size={22} />} 
               label="Email" 
-              value="kputra479@gmail.com" 
-              href="mailto:kputra479@gmail.com"
-            />
-            <ContactDetail 
+              value={profile.email} 
+              href={`mailto:${profile.email}`}
+            />}
+            {profile.location && <ContactDetail 
               icon={<MapPin size={22} />} 
               label="Location" 
-              value="Bogor, Indonesia" 
-            />
+              value={profile.location} 
+            />}
             
             {/* Social Links */}
             <div className="flex items-center gap-6 pt-6 border-t border-white/5">
-              <SocialLink 
+              {profile.instagram && <SocialLink 
                 icon={<Instagram size={24} />} 
-                href="https://instagram.com/Rizkyp_0" 
+                href={profile.instagram} 
                 label="Instagram"
-              />
-              <SocialLink 
+              />}
+              {profile.linkedin && <SocialLink 
                 icon={<Linkedin size={24} />} 
-                href="https://www.linkedin.com/in/rizkyputra19/" 
+                href={profile.linkedin} 
                 label="LinkedIn"
-              />
-              <SocialLink 
+              />}
+              {profile.github && <SocialLink 
                 icon={<Github size={24} />} 
-                href="https://github.com/Rizkyp90" 
+                href={profile.github} 
                 label="GitHub"
-              />
+              />}
             </div>
           </div>
         </motion.div>

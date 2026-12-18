@@ -14,24 +14,24 @@ import Footer from './Footer';
 import InteractiveBubbles from './InteractiveBubbles';
 import ScrollProgress from './ScrollProgress';
 
-// Import Data
-import { projects } from '../data/projects';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const Portfolio = () => {
+  const { projects } = usePortfolio();
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeTab, setActiveTab] = useState('All');
 
   // Mendapatkan daftar kategori unik secara dinamis
   const categories = useMemo(() => {
     return ['All', ...new Set(projects.map((p) => p.category))];
-  }, []);
+  }, [projects]);
 
   // Logika Filter Proyek
   const filteredProjects = useMemo(() => {
     return activeTab === 'All'
       ? projects
       : projects.filter((p) => p.category === activeTab);
-  }, [activeTab]);
+  }, [activeTab, projects]);
 
   return (
     <div className="relative bg-darker transition-colors duration-500">

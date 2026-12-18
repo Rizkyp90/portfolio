@@ -1,16 +1,61 @@
-# React + Vite
+# Portfolio + CMS Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio React (Vite + Tailwind) dengan panel admin untuk mengelola semua konten:
+**Projects** (tambah/edit/hapus, upload gambar, urutan, draft/publish), **Profil & Konten**
+(hero, about, foto, CV, kontak, sosial media), **Skills**, **Experience & Education**, dan ganti password.
 
-Currently, two official plugins are available:
+## Arsitektur
+- `src/` – frontend (portfolio publik di `/`, admin di `/admin`, di-code-split).
+- `server/` – API Express + **MySQL** (mysql2). Tabel dibuat otomatis (`settings`, `projects`, `skills`, `experience`).
+- Gambar & CV hasil upload disimpan di folder `data/uploads/`.
+- Saat database masih kosong, otomatis diisi konten portfolio awal (`server/seed/`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Konfigurasi database (env)
+Semua lewat environment variable: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (lihat `.env.example`).
+Database `DB_NAME` harus sudah ada (tabel dibuat otomatis). Contoh manual:
+```sql
+CREATE DATABASE portfolio CHARACTER SET utf8mb4;
+CREATE USER 'portfolio'@'%' IDENTIFIED BY 'password';
+GRANT ALL ON portfolio.* TO 'portfolio'@'%';
+```
 
-## React Compiler
+## Menjalankan (development)
+```bash
+npm install
+cp .env.example .env     # DB_HOST=localhost, dst.
+npm run dev:all          # frontend :5173 + API :3001
+```
+Buka http://localhost:5173 dan admin di http://localhost:5173/admin
+(login awal: `ADMIN_USER` / `ADMIN_PASSWORD` dari `.env`; bila kosong `admin` / `admin123` — segera ganti).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Menjalankan (production, Docker)
+```bash
+cp .env.example .env     # isi password DB & ADMIN_PASSWORD
+docker compose up -d --build
+```
+Website: http://SERVER:5175 · Admin: http://SERVER:5175/admin
 
-## Expanding the ESLint configuration
+Compose menyertakan container MySQL 8. Untuk MySQL eksternal, hapus service `mysql` di `docker-compose.yml` dan isi `DB_*` di `.env`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Tanpa Docker: `npm ci && npm run build && npm start` (dengan env `DB_*` ter-set; `npm start` otomatis membaca `.env`).
+
+### Penting
+- **Backup database MySQL dan folder `data/`** (gambar upload). Keduanya harus dipertahankan saat update.
+- `ADMIN_USER` / `ADMIN_PASSWORD` hanya dipakai saat akun admin belum ada di database. Setelah itu ganti password
+  lewat menu **Pengaturan** (mengganti password otomatis mengeluarkan semua sesi lain).
+- Pakai HTTPS di production (mis. Caddy/nginx/Traefik di depan) dan set `TRUST_PROXY=true`.
+- Login dibatasi 10 percobaan / 15 menit per IP; upload hanya gambar (png/jpg/webp/gif/avif) & PDF, maks 10 MB.
+
+## Environment variable
+| Nama | Default | Keterangan |
+|---|---|---|
+| `PORT` | 3001 (Docker: 5175) | Port server |
+| `DB_HOST` `DB_PORT` `DB_USER` `DB_PASSWORD` `DB_NAME` | localhost / 3306 / root / – / portfolio | Koneksi MySQL |
+| `DATA_DIR` | `./data` | Lokasi file upload |
+| `ADMIN_USER` / `ADMIN_PASSWORD` | `admin` / `admin123` | Kredensial awal |
+| `JWT_SECRET` | auto (di DB) | Secret sesi login |
+| `TRUST_PROXY` | – | `true` bila di belakang reverse proxy |
+
+## API singkat
+`GET /api/portfolio` (publik) · `POST /api/auth/login|logout` · `/api/admin/{projects,skills,experience}` (CRUD + `PUT /order`) ·
+`PUT /api/admin/profile` · `POST /api/admin/upload?kind=image|cv`

@@ -2,46 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import InteractiveBubbles from './InteractiveBubbles';
 
-// Impor Ikon
-import {
-  SiReact, SiFlutter, SiNextdotjs, SiTailwindcss, SiTypescript, SiFramer,
-  SiPostgresql, SiSvelte, SiLaravel, SiExpress,
-  SiHtml5, SiJavascript, SiPhp, SiGo, SiKotlin,
-  SiCodeigniter, SiOdoo, SiMysql, SiSqlite, SiFigma, SiCanva, SiWordpress,
-} from 'react-icons/si';
-import { FaNodeJs, FaGithub, FaCss3Alt } from 'react-icons/fa';
-
-const skillsData = [
-  // Bahasa Pemrograman
-  { name: 'HTML5', level: 'Medium', icon: SiHtml5, color: 'text-orange-500' },
-  { name: 'CSS3', level: 'Medium', icon: FaCss3Alt, color: 'text-blue-500' },
-  { name: 'JavaScript', level: 'Medium', icon: SiJavascript, color: 'text-yellow-400' },
-  { name: 'PHP', level: 'Medium', icon: SiPhp, color: 'text-indigo-400' },
-  { name: 'Golang', level: 'Medium', icon: SiGo, color: 'text-cyan-400' },
-  { name: 'Flutter', level: 'Medium', icon: SiFlutter, color: 'text-blue-400' },
-  { name: 'Kotlin', level: 'Medium', icon: SiKotlin, color: 'text-purple-400' },
-  // Framework
-  { name: 'CodeIgniter', level: 'Medium', icon: SiCodeigniter, color: 'text-red-500' },
-  { name: 'Svelte', level: 'Medium', icon: SiSvelte, color: 'text-orange-500' },
-  { name: 'React', level: 'Basic', icon: SiReact, color: 'text-blue-400' },
-  { name: 'Laravel', level: 'Basic', icon: SiLaravel, color: 'text-red-500' },
-  { name: 'Node.js', level: 'Medium', icon: FaNodeJs, color: 'text-green-500' },
-  { name: 'Express', level: 'Medium', icon: SiExpress, color: 'text-gray-500' },
-  { name: 'Tailwind CSS', level: 'Medium', icon: SiTailwindcss, color: 'text-cyan-400' },
-  // Platform / ERP
-  { name: 'Odoo', level: 'Basic', icon: SiOdoo, color: 'text-purple-500' },
-  // Database
-  { name: 'MySQL', level: 'Medium', icon: SiMysql, color: 'text-sky-500' },
-  { name: 'SQLite', level: 'Medium', icon: SiSqlite, color: 'text-blue-300' },
-  { name: 'PostgreSQL', level: 'Medium', icon: SiPostgresql, color: 'text-sky-600' },
-  // Desain Web
-  { name: 'Figma', level: 'Medium', icon: SiFigma, color: 'text-pink-400' },
-  { name: 'Canva', level: 'Medium', icon: SiCanva, color: 'text-teal-400' },
-  // CMS
-  { name: 'WordPress', level: 'Basic', icon: SiWordpress, color: 'text-blue-600' },
-  // Tools
-  { name: 'Git/GitHub', level: 'Medium', icon: FaGithub, color: 'text-gray-400' },
-];
+import { usePortfolio } from '../context/PortfolioContext';
+import { getSkillIcon } from '../lib/skillIcons';
 
 const levelBadgeStyles = {
   Expert: 'bg-primary/20 text-primary',
@@ -51,7 +13,7 @@ const levelBadgeStyles = {
 };
 
 const SkillCard = ({ skill, index }) => {
-  const IconComponent = skill.icon;
+  const { Icon: IconComponent, color } = getSkillIcon(skill.icon);
 
   return (
     <motion.div
@@ -64,7 +26,7 @@ const SkillCard = ({ skill, index }) => {
     >
       <div className="flex justify-between items-start mb-2 md:mb-4">
         {/* Ukuran ikon disesuaikan: text-3xl di mobile, text-4xl di desktop */}
-        <div className={`text-3xl md:text-4xl ${skill.color}`}>
+        <div className="text-3xl md:text-4xl" style={{ color }}>
           {IconComponent && <IconComponent />}
         </div>
         
@@ -83,6 +45,7 @@ const SkillCard = ({ skill, index }) => {
 };
 
 const Skills = () => {
+  const { skills, profile } = usePortfolio();
   return (
     <section id="skills" className="py-16 md:py-24 px-6 max-w-7xl mx-auto text-white relative overflow-hidden">
       <InteractiveBubbles />
@@ -100,14 +63,14 @@ const Skills = () => {
         </h2>
         <div className="h-1 w-16 md:w-20 bg-primary" />
         <p className="mt-4 text-gray-400 text-sm md:text-base max-w-2xl">
-          Teknologi dan alat yang saya kuasai dan gunakan setiap hari.
+          {profile.skillsIntro}
         </p>
       </motion.div>
 
       {/* Grid Keahlian: Gap dikecilkan di mobile agar lebih rapat */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 relative z-10">
-        {skillsData.map((skill, index) => (
-          <SkillCard key={skill.name} skill={skill} index={index} />
+        {skills.map((skill, index) => (
+          <SkillCard key={skill.id} skill={skill} index={index} />
         ))}
       </div>
     </section>
